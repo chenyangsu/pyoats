@@ -37,7 +37,7 @@ class POTThreshold(Threshold):
 
     @classmethod
     def _get_gpd_param(cls, peak_set):
-        mu, sigma, gamma = genpareto.fit(peak_set)
+        gamma, _, sigma = genpareto.fit(peak_set, floc=0)
         return sigma, gamma
 
     def __init__(self, **kwargs):

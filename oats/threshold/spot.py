@@ -227,7 +227,7 @@ class _GPDThreshold:
     def get_gpd_params(cls, peaks, robust=False, estimator="MoM"):
         y = peaks.copy()
         if estimator != "MoM":
-            mu, sigma, gamma = genpareto.fit(y)
+            gamma, _, sigma = genpareto.fit(y, floc=0)
             return sigma, gamma
 
         if robust:

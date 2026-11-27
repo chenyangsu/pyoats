@@ -350,7 +350,7 @@ class _SPOTMoM:
         y = peaks.copy()
 
         if mle:
-            mu, sigma, gamma = genpareto.fit(y)
+            gamma, _, sigma = genpareto.fit(y, floc=0)
             return sigma, gamma
 
         if robust:
